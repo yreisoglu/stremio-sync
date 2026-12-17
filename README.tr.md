@@ -4,13 +4,29 @@
 
 Stremio Web'de iki kişinin aynı içeriği senkron izlemesi için tarayıcı eklentisi ve WebSocket sunucusu (Teleparty benzeri).
 
-- **İki taraf da kontrol eder:** durdurma, oynatma, ileri/geri sarma ve oynatma hızı iki tarafa birden uygulanır.
+## Özellikler
+
+### Tek linkle başla
+
+<p align="center"><img src="docs/screenshots/popup-room.png" width="300" alt="Davet linkli eklenti penceresi"></p>
+
 - **Davet linki:** oda oluşturunca link kopyalanır, linki açan doğrudan odaya ve aynı içeriğe gelir.
 - **İçerik takibi:** biri başka bölüm veya film açarsa diğerinde de açılır.
+
+### Herkes senkron kalır
+
+<p align="center"><img src="docs/screenshots/panel-waiting.png" width="640" alt="Oda paneli: biri yükleniyor, diğeri bekliyor"></p>
+
+- **İki taraf da kontrol eder:** durdurma, oynatma, ileri/geri sarma ve oynatma hızı iki tarafa birden uygulanır.
 - **Hazır olma bekleme:** içeriği hâlâ yüklenen taraf varsa hazır olan bekler, ikisi de hazır olunca birlikte devam eder.
   Kapatmak için `content.js` içinde `WAIT_FOR_PEERS = false`.
 - **Katılımcılar:** panelin üstünde herkes alt alta, karşısında durumu: izliyor, durdurdu, bekliyor, göz atıyor ya da
   yükleniyor (yüzde, indirme hızı Mbps ve peer sayısıyla).
+
+### Videodan ayrılmadan konuş
+
+<p align="center"><img src="docs/screenshots/overlay-chat-reactions.png" width="640" alt="Videonun üstünde mesaj ve uçan emoji tepkileri"></p>
+
 - **Sohbet:** karşı tarafın mesajları videonun üstünde sağda kısa süre belirir (emoji tepkileri gibi); emoji seçici ve
   uçan hızlı tepkiler. Panel kapalıyken sağ alttaki neredeyse saydam kutudan (üzerine gelince belirginleşir) paneli
   açmadan mesaj yazılır; bu kutudan gönderilen kendi mesajın ekranda da görünür, panelden gönderilen görünmez.
@@ -21,15 +37,7 @@ Stremio Web'de iki kişinin aynı içeriği senkron izlemesi için tarayıcı ek
 
 Web.stremio.com ve app.strem.io (shell-v4.4) üzerinde çalışır.
 
-## Ekran görüntüleri
-
-Görüntülerde "video" yerine üretilmiş bir test deseni var.
-
-| | |
-|---|---|
-| ![Senkron paneli ve sohbet](docs/screenshots/panel-chat.png)<br>Senkron paneli: kim izliyor, ortak konum, zaman damgalı sohbet. | ![Oda sayfası](docs/screenshots/panel-room.png)<br>Oda sayfası: katılımcılar ve durumları, davet linki, ayarlar. |
-| ![Karşı tarafı bekleme](docs/screenshots/panel-waiting.png)<br>Biri hâlâ yükleniyor (yüzde, hız, peer); hazır olan bekliyor. | ![Videonun üstünde sohbet ve tepkiler](docs/screenshots/overlay-chat-reactions.png)<br>Videonun üstünde mesajlar ve uçan emoji tepkileri. |
-| ![Davet linkli açılır pencere](docs/screenshots/popup-room.png)<br>Eklenti penceresi, odada: davet linki ve oda kodu. | ![Açılır pencere, giriş](docs/screenshots/popup-lobby.png)<br>Eklenti penceresi, odaya girmeden: ad ve oda oluştur. |
+<sub>Görüntülerde "video" yerine üretilmiş bir test deseni var.</sub>
 
 > **Neden Stremio addon değil?** Stremio'nun addon sistemi yalnızca katalog, stream ve altyazı sağlar,
 > oynatıcıyı kontrol edemez. Bu yüzden tarayıcı eklentisi ve WebSocket sunucusu kullanılıyor.

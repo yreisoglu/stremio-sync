@@ -8,25 +8,30 @@ Watch party for [Stremio](https://www.stremio.com/): two or more people watch th
 
 ## Features
 
-- **Shared controls:** play, pause, seek and playback speed apply to everyone in the room.
+### Start with one link
+
+<p align="center"><img src="docs/screenshots/en/popup-room.png" width="300" alt="Extension popup with the invite link"></p>
+
 - **Invite links:** creating a room copies a link; opening it joins the room and the same title.
 - **Content follow:** when someone opens another episode or movie, the others follow.
+
+### Everyone stays in sync
+
+<p align="center"><img src="docs/screenshots/en/panel-waiting.png" width="640" alt="Room panel: one peer is still loading, the other waits"></p>
+
+- **Shared controls:** play, pause, seek and playback speed apply to everyone in the room.
 - **Wait for peers:** if a peer is still buffering, the ready ones wait and resume together.
 - **Presence panel:** shows who is watching, paused, waiting or loading (with progress, speed and peer count).
+
+### Chat without leaving the video
+
+<p align="center"><img src="docs/screenshots/en/overlay-chat-reactions.png" width="640" alt="Chat message and floating emoji reactions over the video"></p>
+
 - **Chat and reactions:** short on-screen messages, emoji picker, floating reactions. The chat box can be dragged and remembers its position.
-- **Desktop mode (Windows, Stremio 5):** a single `.cmd` launcher injects the sync code into the Stremio desktop app.
 
-Works on `web.stremio.com` and `app.strem.io`.
+Also: **desktop mode** (Windows, Stremio 5), a single `.cmd` launcher that injects the sync code into the Stremio desktop app. Works on `web.stremio.com` and `app.strem.io`.
 
-## Screenshots
-
-Images use a generated test pattern as the "video". The extension UI itself is in Turkish; these images show the same screens with English text (Turkish versions are in [README.tr.md](README.tr.md)).
-
-| | |
-|---|---|
-| ![Sync panel with chat](docs/screenshots/en/panel-chat.png)<br>Sync panel: who is watching, shared position, chat with timestamps. | ![Room page](docs/screenshots/en/panel-room.png)<br>Room page: participants and their state, invite link, options. |
-| ![Waiting for a peer](docs/screenshots/en/panel-waiting.png)<br>A peer is still loading (progress, speed, peers); the ready side waits. | ![Chat and reactions over the video](docs/screenshots/en/overlay-chat-reactions.png)<br>Chat messages and floating emoji reactions over the video. |
-| ![Popup with invite link](docs/screenshots/en/popup-room.png)<br>Extension popup inside a room: invite link and room code. | ![Popup lobby](docs/screenshots/en/popup-lobby.png)<br>Extension popup before joining: name and create room. |
+<sub>Screenshots use a generated test pattern instead of a video, and show the interface with English text (the extension itself is in Turkish).</sub>
 
 ## Why not a Stremio addon?
 
