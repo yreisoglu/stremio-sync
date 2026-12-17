@@ -21,6 +21,16 @@ Stremio Web'de iki kişinin aynı içeriği senkron izlemesi için tarayıcı ek
 
 Web.stremio.com ve app.strem.io (shell-v4.4) üzerinde çalışır.
 
+## Ekran görüntüleri
+
+Görüntülerde "video" yerine üretilmiş bir test deseni var.
+
+| | |
+|---|---|
+| ![Senkron paneli ve sohbet](docs/screenshots/panel-chat.png)<br>Senkron paneli: kim izliyor, ortak konum, zaman damgalı sohbet. | ![Oda sayfası](docs/screenshots/panel-room.png)<br>Oda sayfası: katılımcılar ve durumları, davet linki, ayarlar. |
+| ![Karşı tarafı bekleme](docs/screenshots/panel-waiting.png)<br>Biri hâlâ yükleniyor (yüzde, hız, peer); hazır olan bekliyor. | ![Videonun üstünde sohbet ve tepkiler](docs/screenshots/overlay-chat-reactions.png)<br>Videonun üstünde mesajlar ve uçan emoji tepkileri. |
+| ![Davet linkli açılır pencere](docs/screenshots/popup-room.png)<br>Eklenti penceresi, odada: davet linki ve oda kodu. | ![Açılır pencere, giriş](docs/screenshots/popup-lobby.png)<br>Eklenti penceresi, odaya girmeden: ad ve oda oluştur. |
+
 > **Neden Stremio addon değil?** Stremio'nun addon sistemi yalnızca katalog, stream ve altyazı sağlar,
 > oynatıcıyı kontrol edemez. Bu yüzden tarayıcı eklentisi ve WebSocket sunucusu kullanılıyor.
 
