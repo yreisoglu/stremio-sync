@@ -20,13 +20,13 @@ Works on `web.stremio.com` and `app.strem.io`.
 
 ## Screenshots
 
-Images use a generated test pattern as the "video". The interface text is currently in Turkish.
+Images use a generated test pattern as the "video". The extension UI itself is in Turkish; these images show the same screens with English text (Turkish versions are in [README.tr.md](README.tr.md)).
 
 | | |
 |---|---|
-| ![Sync panel with chat](docs/screenshots/panel-chat.png)<br>Sync panel: who is watching, shared position, chat with timestamps. | ![Room page](docs/screenshots/panel-room.png)<br>Room page: participants and their state, invite link, options. |
-| ![Waiting for a peer](docs/screenshots/panel-waiting.png)<br>A peer is still loading (progress, speed, peers); the ready side waits. | ![Chat and reactions over the video](docs/screenshots/overlay-chat-reactions.png)<br>Chat messages and floating emoji reactions over the video. |
-| ![Popup with invite link](docs/screenshots/popup-room.png)<br>Extension popup inside a room: invite link and room code. | ![Popup lobby](docs/screenshots/popup-lobby.png)<br>Extension popup before joining: name and create room. |
+| ![Sync panel with chat](docs/screenshots/en/panel-chat.png)<br>Sync panel: who is watching, shared position, chat with timestamps. | ![Room page](docs/screenshots/en/panel-room.png)<br>Room page: participants and their state, invite link, options. |
+| ![Waiting for a peer](docs/screenshots/en/panel-waiting.png)<br>A peer is still loading (progress, speed, peers); the ready side waits. | ![Chat and reactions over the video](docs/screenshots/en/overlay-chat-reactions.png)<br>Chat messages and floating emoji reactions over the video. |
+| ![Popup with invite link](docs/screenshots/en/popup-room.png)<br>Extension popup inside a room: invite link and room code. | ![Popup lobby](docs/screenshots/en/popup-lobby.png)<br>Extension popup before joining: name and create room. |
 
 ## Why not a Stremio addon?
 
