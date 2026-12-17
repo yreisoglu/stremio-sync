@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Stremio Sync",
+  "version": "2.16.0",
+  "description": "Stremio Web'de arkadaşınla senkron izle: oda linki, sohbet ve emoji tepkileri. İki taraf da durdurup sarabilir.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.stremio.com/*",
+        "https://app.strem.io/*"
+      ],
+      "js": [
+        "join.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://web.stremio.com/*",
+        "https://app.strem.io/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Stremio Sync",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "stremio-sync@local",
+      "strict_min_version": "121.0"
+    }
+  }
+}

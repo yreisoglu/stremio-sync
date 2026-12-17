@@ -1,0 +1,128 @@
+/* Hallmark · checked: 2026-11-22 · genre: modern-minimal · theme: custom (tvOS, cleanyourtv referansı) · shape: app screen · scope: app · built: the project · redesign: restyle */
+/* Hallmark · waive 11 · afiş odağında 1.05 büyüme, 4px kalkış ve nötr gölge · kullanıcının referansı tvOS odak motoru (cleanyourtv); renk değişmez, tek sinyal ölçek ve halka */
+/* Stremio istemcisine Apple TV tarzı tema. Nötr siyah zemin, rengi afişler ve arka plan görseli taşır; SF Pro (yoksa Inter) tek aile, 400/500/600/700;
+   ana düğme beyaz dolgu, diğerleri yarı saydam hap; parlama ve aralıklı büyük harf yok. Sınıf adları Stremio sürümünde
+   değişebildiği için [class*="..."] seçicileri kullanılır. */
+:root {
+  --tv-paper: oklch(11% 0.004 260);
+  --tv-paper-2: oklch(17% 0.005 260);
+  --tv-paper-3: oklch(23% 0.006 260);
+  --tv-ink: oklch(97% 0.003 260);
+  --tv-ink-2: oklch(84% 0.005 260);
+  --tv-muted: oklch(68% 0.008 260);
+  --tv-rule: oklch(100% 0 0 / 0.10);
+  --tv-glass: oklch(100% 0 0 / 0.10);    /* yarı saydam hap; bulanıklık yok */
+  --tv-glass-hi: oklch(100% 0 0 / 0.18);
+  --tv-fill-ink: oklch(14% 0.004 260);   /* beyaz dolgu üstündeki yazı */
+  --tv-font: "SF Pro Display", "SF Pro Text", -apple-system, "Inter", ui-sans-serif, system-ui, sans-serif; /* Apple SF Pro; Windows'ta yoksa en yakın karşılığı Inter */
+  --tv-radius: 16px;
+  --tv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tv-dur: 220ms;
+  --tv-lift-shadow: 0 18px 32px -12px oklch(0% 0 0 / 0.7);  /* öne gelen afişin altındaki nötr gölge */
+
+  /* Stremio'nun kendi tema değişkenleri: mor, yeşil ve sarı yerine nötr */
+  --background-color-primary: var(--tv-paper) !important;
+  --background-color-secondary: var(--tv-paper-2) !important;
+  --foreground-color-primary: var(--tv-ink) !important;
+  --foreground-color-secondary: var(--tv-ink-2) !important;
+  --accent-color: var(--tv-ink) !important;
+  --accent-background-color: var(--tv-ink) !important;
+  --accent-foreground-color: var(--tv-fill-ink) !important;
+  --action-color: var(--tv-ink) !important;
+  --action-background-color: var(--tv-ink) !important;
+  --action-foreground-color: var(--tv-fill-ink) !important;
+  --notice-color: var(--tv-glass-hi) !important;
+  --notice-foreground-color: var(--tv-ink) !important;
+  --modal-background-color: var(--tv-paper-2) !important;
+  --overlay-background-color: oklch(11% 0.004 260 / 0.72) !important;
+  --surface-background-color: var(--tv-glass) !important;
+  --filters-color: var(--tv-paper-3) !important;
+  --outer-glow: none !important;
+  --border-radius: var(--tv-radius) !important;
+}
+
+body, body *:not(svg):not(svg *) { font-family: var(--tv-font) !important; }
+::selection { background: var(--tv-glass-hi); }
+
+/* Aralıklı büyük harf yok (Stremio'nun GENRES, CAST, PREFERENCES etiketleri dahil) */
+body *:not(svg):not(svg *) { text-transform: none !important; letter-spacing: normal !important; }
+h1, h2, h3, [class*="title"] { text-wrap: balance; }
+
+/* Raf başlıkları: tvOS gibi orta boy, yarı kalın, sakin */
+[class*="board-row"] [class*="header-container"] [class*="title"],
+[class*="meta-row"] [class*="header-container"] [class*="title"] {
+  font-size: 1.5rem !important; font-weight: 600 !important; letter-spacing: -0.02em !important; color: var(--tv-ink) !important;
+}
+[class*="see-all"] [class*="label"] { color: var(--tv-muted) !important; font-weight: 500 !important; }
+[class*="meta-preview"] [class*="name"], [class*="meta-preview"] h1, [class*="meta-preview"] h2 { font-weight: 700 !important; letter-spacing: -0.025em !important; }
+/* Açıklamalar en çok 3 satır; taşan kısım kesilir */
+[class*="meta-preview"] [class*="description"], [class*="slide"] [class*="description"] {
+  display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden !important;
+  color: var(--tv-ink-2) !important; max-width: 52ch;
+}
+
+/* Marka renkleri nötr: Stremio logosu ve IMDb rozeti tek renk */
+[class*="logo-container"] img, img[src*="imdb" i], [class*="imdb"] { filter: grayscale(1) brightness(1.5) !important; }
+
+/* Düğmeler: ana = beyaz dolgu, diğerleri yarı saydam hap */
+[class*="slide"] [class*="watch"][class*="button-container"],
+[class*="action-buttons"] [class*="button-container"][class*="play"],
+[class*="play-button"][class*="button-container"] {
+  background: var(--tv-ink) !important; color: var(--tv-fill-ink) !important; border-radius: 999px !important; box-shadow: none !important;
+}
+[class*="slide"] [class*="watch"][class*="button-container"] *,
+[class*="play-button"][class*="button-container"] * { color: var(--tv-fill-ink) !important; fill: var(--tv-fill-ink) !important; }
+[class*="slide"] [class*="actions"] [class*="button-container"]:not([class*="watch"]),
+[class*="action-buttons"] [class*="button-container"]:not([class*="play"]) {
+  background: var(--tv-glass) !important; box-shadow: none !important; border-radius: 999px !important;
+  transition: background-color var(--tv-dur) var(--tv-ease) !important;
+}
+[class*="slide"] [class*="actions"] [class*="button-container"]:not([class*="watch"]):hover,
+[class*="action-buttons"] [class*="button-container"]:not([class*="play"]):hover { background: var(--tv-glass-hi) !important; }
+
+/* Üst çubuk: arama yarı saydam hap */
+[class*="horizontal-nav-bar"] [class*="search-bar"] { background: var(--tv-glass) !important; box-shadow: none !important; border-radius: 999px !important; }
+
+/* Sol menü: tvOS kenar çubuğu gibi, sönük ikonlar; seçili olan yarı saydam yuvarlak zeminde beyaz */
+[class*="vertical-nav-bar"] [class*="nav-tab-button"] svg {
+  color: var(--tv-muted) !important; fill: var(--tv-muted) !important; border-radius: 50%;
+  transition: background-color var(--tv-dur) var(--tv-ease), box-shadow var(--tv-dur) var(--tv-ease) !important;
+}
+/* Seçili sekme: ikonun çevresinde yuvarlak yarı saydam zemin (düzeni değiştirmez) */
+[class*="vertical-nav-bar"] [class*="nav-tab-button"][class*="selected"] svg { background: var(--tv-glass-hi); box-shadow: 0 0 0 12px var(--tv-glass-hi); }
+[class*="vertical-nav-bar"] [class*="nav-tab-button"][class*="selected"] svg,
+[class*="vertical-nav-bar"] [class*="nav-tab-button"]:hover svg { color: var(--tv-ink) !important; fill: var(--tv-ink) !important; }
+
+/* Afişler: tvOS odak motoru. Öne gelir, 1.05 büyür, altına nötr gölge düşer (renkli parlama yok) */
+[class*="poster-container"] {
+  border-radius: var(--tv-radius) !important; box-shadow: none !important;
+  transition: transform var(--tv-dur) var(--tv-ease), box-shadow var(--tv-dur) var(--tv-ease) !important;
+}
+[class*="poster-image-layer"] { border-radius: var(--tv-radius) !important; }
+[class*="meta-item-link"]:hover [class*="poster-container"],
+[class*="meta-item-link"]:focus-visible [class*="poster-container"] {
+  transform: translateY(-4px) scale(1.05); box-shadow: var(--tv-lift-shadow) !important;
+}
+[class*="meta-item-link"]:focus-visible [class*="poster-container"] { outline: 2px solid var(--tv-ink); outline-offset: 3px; }
+/* Afiş adı: tek satır, sola yaslı, sönük; uzun ad ... ile kesilir */
+[class*="meta-item"] [class*="title-label"] {
+  color: var(--tv-ink-2) !important; font-weight: 500 !important; font-size: 0.95rem !important; letter-spacing: -0.01em !important; text-align: left !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; display: block !important;
+  contain: inline-size; /* tek satırlık ad kutuyu genişletmesin (Keşfet ızgarası) */
+}
+[class*="meta-item-link"]:hover [class*="title-label"] { color: var(--tv-ink) !important; }
+[class*="progress-bar-layer"] { background: var(--tv-ink) !important; }
+/* Afiş üstündeki oynat ikonu gereksiz: afişe tıklamak zaten oynatıyor, ilerleme çubuğu yeterli */
+[class*="poster-container"] [class*="play-icon-layer"] { display: none !important; }
+
+/* Rozetler ("last used" vb.): sarı yerine yarı saydam hap */
+[class*="stream"] [class*="flag"], [class*="badge"] { background: var(--tv-glass-hi) !important; color: var(--tv-ink) !important; border-radius: 999px !important; }
+/* Koyu kartlarda yazı rengi açıkça verilir */
+[class*="prompt"] [class*="card"], [class*="live-sync-overlay"] [class*="panel"] { color: var(--tv-ink) !important; }
+
+:focus-visible { outline: 2px solid var(--tv-ink) !important; outline-offset: 2px !important; }
+@media (prefers-reduced-motion: reduce) {
+  [class*="poster-container"] { transition: none !important; }
+  [class*="meta-item-link"]:hover [class*="poster-container"], [class*="meta-item-link"]:focus-visible [class*="poster-container"] { transform: none; }
+  [class*="poster-container"] { transition: none !important; }
+}

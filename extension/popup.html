@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Stremio Sync</title>
+<style>
+  :root {
+    --color-paper: oklch(17.5% 0.014 268);
+    --color-paper-2: oklch(21% 0.016 268);
+    --color-paper-3: oklch(25% 0.017 268);
+    --color-ink: oklch(96% 0.006 75);
+    --color-ink-2: oklch(85% 0.010 262);
+    --color-muted: oklch(70% 0.016 262);
+    --color-rule: oklch(30% 0.016 266);
+    --color-accent: oklch(77% 0.10 274);
+    --color-accent-hi: oklch(84% 0.085 274);
+    --color-accent-ink: oklch(19% 0.035 274);
+    --color-focus: oklch(80% 0.10 274);
+    --color-live: oklch(78% 0.14 155);
+    --color-wait: oklch(83% 0.095 62);
+    --color-error: oklch(72% 0.15 25);
+    --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --text-xs: 12px; --text-sm: 13px; --text-md: 15px; --text-lg: 17px;
+    --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
+    --radius-inner: 10px; --radius-pill: 999px;
+    --dur-micro: 120ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--color-paper); }
+  body {
+    width: 320px; padding: var(--space-md);
+    font: 400 var(--text-md)/1.5 var(--font-body); color: var(--color-ink);
+    font-synthesis: none; -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; gap: var(--space-md);
+  }
+  h1 { margin: 0; font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+  .status { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--color-muted); margin-top: 2px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-muted); flex: none; }
+  .dot.connected { background: var(--color-live); }
+  .dot.connecting { background: var(--color-wait); }
+  .dot.error { background: var(--color-error); }
+  p { margin: 0; color: var(--color-ink-2); text-wrap: pretty; }
+  .note { font-size: var(--text-sm); color: var(--color-muted); }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); color: var(--color-ink-2); }
+  input {
+    font: inherit; font-size: var(--text-md); color: var(--color-ink);
+    height: 40px; padding: 0 var(--space-sm); border-radius: var(--radius-inner);
+    background: var(--color-paper-2); border: 1px solid var(--color-rule);
+  }
+  input::placeholder { color: var(--color-muted); }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .primary {
+    height: 44px; border-radius: var(--radius-pill);
+    background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600;
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .primary:hover { background: var(--color-accent-hi); }
+  .text-btn {
+    align-self: flex-start; min-height: 32px; padding: 0 var(--space-xs); margin-left: calc(-1 * var(--space-xs));
+    border-radius: 8px; font-size: var(--text-sm); font-weight: 600; color: var(--color-error);
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .text-btn:hover { background: var(--color-paper-3); }
+  .link { font-size: var(--text-sm); color: var(--color-ink-2); }
+  .stack { display: flex; flex-direction: column; gap: var(--space-sm); }
+  details { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+  summary { cursor: pointer; border-radius: 6px; }
+  details label { margin-top: var(--space-sm); }
+  details input { font-size: var(--text-sm); }
+  details .row { display: flex; gap: var(--space-xs); margin-top: 6px; }
+  details .row input { flex: 1; min-width: 0; }
+  .secondary {
+    height: 40px; padding: 0 var(--space-sm); border-radius: var(--radius-inner);
+    box-shadow: inset 0 0 0 1px var(--color-rule); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink);
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .secondary:hover { background: var(--color-paper-3); }
+  .code { margin-top: var(--space-sm); }
+  .code strong { color: var(--color-ink); font-weight: 600; font-variant-numeric: tabular-nums; user-select: all; }
+  .error { color: var(--color-error); margin-top: var(--space-xs); }
+</style>
+</head>
+<body>
+  <header>
+    <h1 id="title">Birlikte izle</h1>
+    <div class="status"><span class="dot" id="dot"></span><span id="status">Henüz bir odada değilsin</span></div>
+  </header>
+
+  <section class="stack" id="lobby">
+    <p>Oda oluştur, linki arkadaşına gönder. Linki açan doğrudan odana katılır.</p>
+    <label>Adın
+      <input id="name" maxlength="32" placeholder="Arkadaşın seni bu isimle görür" autocomplete="off">
+    </label>
+    <button class="primary" id="create">Oda oluştur</button>
+  </section>
+
+  <section class="stack" id="room" hidden>
+    <label>Davet linki
+      <input id="link" class="link" readonly>
+    </label>
+    <button class="primary" id="copy">Linki kopyala</button>
+    <p class="note">Sohbet ve emojiler Stremio sayfasının sağ üstündeki panelde.</p>
+    <button class="text-btn" id="leave">Odadan ayrıl</button>
+  </section>
+
+  <details>
+    <summary>Gelişmiş</summary>
+    <p class="note code" id="code-show" hidden>Oda kodu: <strong id="code"></strong></p>
+    <label for="code-input">Oda koduyla katıl</label>
+    <div class="row">
+      <input id="code-input" maxlength="300" placeholder="Oda kodu ya da davet linki" autocomplete="off" spellcheck="false">
+      <button class="secondary" id="join">Katıl</button>
+    </div>
+    <p class="note error" id="code-error" hidden>Bu bir oda kodu değil. Kod 4 ile 64 arası harf ve rakamdan oluşur.</p>
+    <p class="note">Sunucu adresi Stremio sayfasındaki panelde: Gelişmiş → Sunucu adresi.</p>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>

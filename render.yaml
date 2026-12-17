@@ -1,0 +1,15 @@
+# Render Blueprint: Dashboard → New → Blueprint → bu repo
+services:
+  - type: web
+    name: stremio-sync
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: MAX_PER_ROOM
+        value: "8"
