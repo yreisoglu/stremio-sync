@@ -17,7 +17,7 @@ Watch party for [Stremio](https://www.stremio.com/): two or more people watch th
 
 ### Everyone stays in sync
 
-<p align="center"><img src="docs/screenshots/en/panel-waiting.png" width="640" alt="Room panel: one peer is still loading, the other waits"></p>
+<p align="center"><img src="docs/screenshots/en/panel-waiting.png" width="420" alt="Room panel: one peer is still loading, the other waits"></p>
 
 - **Shared controls:** play, pause, seek and playback speed apply to everyone in the room.
 - **Wait for peers:** if a peer is still buffering, the ready ones wait and resume together.
@@ -25,7 +25,7 @@ Watch party for [Stremio](https://www.stremio.com/): two or more people watch th
 
 ### Chat without leaving the video
 
-<p align="center"><img src="docs/screenshots/en/overlay-chat-reactions.png" width="640" alt="Chat message and floating emoji reactions over the video"></p>
+<p align="center"><img src="docs/screenshots/en/overlay-chat-reactions.png" width="560" alt="Chat message and floating emoji reactions over the video"></p>
 
 - **Chat and reactions:** short on-screen messages, emoji picker, floating reactions. The chat box can be dragged and remembers its position.
 

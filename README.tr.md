@@ -15,7 +15,7 @@ Stremio Web'de iki kişinin aynı içeriği senkron izlemesi için tarayıcı ek
 
 ### Herkes senkron kalır
 
-<p align="center"><img src="docs/screenshots/panel-waiting.png" width="640" alt="Oda paneli: biri yükleniyor, diğeri bekliyor"></p>
+<p align="center"><img src="docs/screenshots/panel-waiting.png" width="420" alt="Oda paneli: biri yükleniyor, diğeri bekliyor"></p>
 
 - **İki taraf da kontrol eder:** durdurma, oynatma, ileri/geri sarma ve oynatma hızı iki tarafa birden uygulanır.
 - **Hazır olma bekleme:** içeriği hâlâ yüklenen taraf varsa hazır olan bekler, ikisi de hazır olunca birlikte devam eder.
@@ -25,7 +25,7 @@ Stremio Web'de iki kişinin aynı içeriği senkron izlemesi için tarayıcı ek
 
 ### Videodan ayrılmadan konuş
 
-<p align="center"><img src="docs/screenshots/overlay-chat-reactions.png" width="640" alt="Videonun üstünde mesaj ve uçan emoji tepkileri"></p>
+<p align="center"><img src="docs/screenshots/overlay-chat-reactions.png" width="560" alt="Videonun üstünde mesaj ve uçan emoji tepkileri"></p>
 
 - **Sohbet:** karşı tarafın mesajları videonun üstünde sağda kısa süre belirir (emoji tepkileri gibi); emoji seçici ve
   uçan hızlı tepkiler. Panel kapalıyken sağ alttaki neredeyse saydam kutudan (üzerine gelince belirginleşir) paneli
